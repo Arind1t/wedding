@@ -57,4 +57,6 @@
   document.addEventListener('click', firstClick);
   document.addEventListener('keydown', firstKey);
   update();
+  // Try immediately; a blocked browser keeps the gesture fallback.
+  void play();
 })();
