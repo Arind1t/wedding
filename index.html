@@ -183,6 +183,12 @@ html.scroll-mode{scroll-behavior:auto;scroll-padding-top:0}
 .has-guest-switcher .reply-card .stamp{display:none}
 @media(min-width:1200px) and (min-height:680px){.scroll-page .has-guest-switcher #drink-questions,.scroll-page .has-guest-switcher #guest-questions{grid-template-columns:minmax(0,1fr)}.scroll-page .has-guest-switcher .guest-switcher{margin-bottom:10px}.scroll-page .has-guest-switcher .guest-switch{min-height:40px;padding-block:6px}}
 
+/* Small independent music control, clear of the invitation content. */
+.music-toggle{position:fixed;right:max(18px,env(safe-area-inset-right));top:max(18px,env(safe-area-inset-top));z-index:60;display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:10px 14px;border:1px solid #ffffff60;border-radius:28px;background:#17231cd9;color:#fffaf0;box-shadow:0 3px 20px #0002;font:13px/1.3 var(--sans);cursor:pointer;backdrop-filter:blur(12px);transition:background .3s ease,opacity .3s ease}
+.music-toggle svg{width:18px;height:18px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round;flex:none}.music-toggle[aria-pressed=true]{background:#f6f2e9ed;color:#26382d}.music-toggle:focus-visible{outline:2px solid #fff;outline-offset:4px}.music-toggle:hover{border-color:#fff}.music-toggle[hidden]{display:none}
+@media(max-width:640px){.music-toggle{top:max(12px,env(safe-area-inset-top));right:max(12px,env(safe-area-inset-right));min-width:44px;padding:11px}.music-toggle [data-music-label]{display:none}}
+@media print{.music-toggle{display:none}}
+
 .review-note,.preview-bottom,.wishes-bottom .fine{display:none!important}.portal-status{padding:24px;border:1px solid #f6f2e96b;background:#08100c60}.portal-status .button{margin-top:20px}</style>
 </head>
 <body>
@@ -226,7 +232,7 @@ html.scroll-mode{scroll-behavior:auto;scroll-padding-top:0}
       <div class="wrap wishes-wrap">
         <div class="wishes-heading center"><p class="eyebrow">С заботой о вас</p><h2 id="wishes-title">О подарках и дресс-коде</h2></div>
         <div class="wishes-grid">
-          <article class="wish-card"><p class="wish-number" aria-hidden="true">01</p><h3>О подарках</h3><p>Самый важный подарок — провести этот день с вами. Если захотите порадовать нас ещё, вместо цветов будем рады принять в подарок конверт или полезную вещь для нашего дома.</p></article>
+          <article class="wish-card"><p class="wish-number" aria-hidden="true">01</p><h3>О подарках</h3><p>Самый важный подарок — провести этот день с вами. Если захотите порадовать нас ещё, вместо цветов будем рады принять в подарок конверт, полезную вещь для нашего дома или сертификат в магазин, где мы сможем выбрать что-то нужное и приятное.</p></article>
           <article class="wish-card"><p class="wish-number" aria-hidden="true">02</p><h3>Одевайтесь как хочется</h3><p>Никаких обязательных цветов и строгих правил. Выбирайте одежду, в которой вам удобно и приятно провести этот день. Нарядно или повседневно — решать вам. Мы будем рады вам в любом образе!</p></article>
         </div>
         <div class="wishes-bottom center"><a class="button quiet" href="#rsvp">Посмотреть мой ответ</a><p class="fine">Это предпросмотр приглашения. Ответ пока не отправлен.</p></div>
@@ -234,6 +240,9 @@ html.scroll-mode{scroll-behavior:auto;scroll-padding-top:0}
     </section>
   </main>
   <footer id="finale" class="footer photo-panel scene-footer"><img class="panel-photo" src="background-finale.webp" alt="" aria-hidden="true" width="1280" height="1920" loading="lazy" decoding="async"><div class="wrap reveal"><svg class="heart" viewBox="0 0 32 29" aria-hidden="true"><path d="M16 27S2 18 2 9a7 7 0 0 1 14-2 7 7 0 0 1 14 2c0 9-14 18-14 18Z"/></svg><p class="eyebrow">Самое важное — вместе</p><h2>До встречи<br>на нашей свадьбе</h2><p class="names">Дмитрий и Диана</p><p class="footer-date">05 · 02 · 2027</p><p class="preview-bottom"><a id="preview-switch" href="?invite=preview">Именной пример</a></p></div></footer>
+  <audio id="wedding-music" src="wedding-music.mp3" preload="none"></audio>
+  <button id="music-toggle" class="music-toggle" type="button" aria-label="Включить музыку" aria-pressed="false" title="Включить музыку"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18V5l12-2v13M9 8l12-2"/><ellipse cx="6" cy="18" rx="3" ry="2.5"/><ellipse cx="18" cy="16" rx="3" ry="2.5"/></svg><span data-music-label>Музыка</span></button>
+  <script src="music.js"></script>
   <script src="portal.js"></script>
 <script type="module">
 
